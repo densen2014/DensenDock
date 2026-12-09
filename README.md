@@ -1,0 +1,51 @@
+# DensenDock
+
+DensenDock 是面向现有 H5 系统的 .NET MAUI 通用壳项目，配合系列博客从零逐步构建。当前分支是第一章基础版本；[发布准备版和对接指南](https://github.com/densen2014/DensenDock/tree/course/v2/release-preparation)提供完整功能说明。内部工程名称和桥接协议沿用 MauiH5Shell。
+
+## 当前状态
+
+目前仅创建了解决方案、MAUI 模板应用、核心类库、测试项目和功能占位目录。
+应用首页仍是 MAUI 模板示例；WebView 壳、H5 桥接、扫码、提醒、语音和打印均尚未实现。
+目录中的 `.gitkeep` 仅用于保留空目录，不代表功能已经实现。
+
+## 结构
+
+- `src/MauiH5Shell.App`：MAUI 应用、界面和平台相关实现。
+- `src/MauiH5Shell.Core`：计划存放协议模型、规则和平台无关的逻辑。
+- `tests/MauiH5Shell.Core.Tests`：核心逻辑测试项目，目前没有测试用例。
+- `web/shell-sdk`：预留的 H5 桥接 SDK。
+- `web/demo`：预留的开发调试页面。
+- `samples/demo-site`：预留的第三方 H5 接入示例。
+- `docs/blog`：系列博客总序、章节概要及文章占位文件，见[系列总序](docs/blog/00-foreword.md)。
+- `.github/workflows`：预留的自动化构建和发布流程。
+
+## 构建
+
+项目目标为 .NET 11。`global.json` 选择 .NET 11.0.100 或更新的 .NET 11 功能区段；
+不会自动选择 .NET 12。构建 MAUI 应用还需要所选 SDK 的对应 MAUI 工作负载，
+以及目标平台的开发工具。iOS 和 Mac Catalyst 的本机编译需要 macOS 和 Xcode。
+当前 Android 最低目标版本为 API 24。
+
+```powershell
+dotnet workload restore .\src\MauiH5Shell.App\MauiH5Shell.App.csproj
+dotnet build .\src\MauiH5Shell.App\MauiH5Shell.App.csproj -f net11.0-windows10.0.19041.0
+dotnet build .\src\MauiH5Shell.App\MauiH5Shell.App.csproj -f net11.0-android
+dotnet test .\tests\MauiH5Shell.Core.Tests\MauiH5Shell.Core.Tests.csproj
+```
+
+应用标识和签名配置目前为模板占位值，发布前需按自己的应用修改。商店发布尚未提交，能否上架以届时的审核结果为准。
+本项目采用 [MIT](LICENSE-MIT) 或 [Apache-2.0](LICENSE-APACHE) 双许可，商业使用免费且无需申请。请单独核查第三方依赖许可。
+
+
+## 按章节获取代码
+
+课程分支为 `course/v2/chapter-01` 至 `course/v2/chapter-16`，每章基于上一章增加一个提交。远程 `main` 初始指向第一章；切换前请保存自己的修改。
+
+```powershell
+git fetch origin
+git switch main
+git merge --ff-only origin/course/v2/chapter-02
+git push origin main
+```
+
+后续按顺序快进合并各章。如果本地或远程已有其他提交，先检查历史；不要覆盖他人修改。样机也可以直接检出某一章节分支。原工程的完整开发快照保存在 [MauiH5Shell 归档](https://github.com/densen2014/MauiH5Shell/tree/archive/pre-course-20261209)。
