@@ -10,7 +10,7 @@ test("serves only demo assets with suitable MIME types", async () => {
     const page = await fetch(`${origin}/demo/index.html`);
     assert.equal(page.status, 200);
     assert.match(page.headers.get("content-type"), /^text\/html/);
-    assert.match(await page.text(), /MAUI H5 Shell/);
+    assert.match(await page.text(), /<title>DensenDock<\/title>/);
     const module = await fetch(`${origin}/shell-sdk/shell-sdk.mjs`);
     assert.match(module.headers.get("content-type"), /^text\/javascript/);
     assert.equal((await fetch(`${origin}/demo/pos.html`)).status, 200);

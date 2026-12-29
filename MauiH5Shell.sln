@@ -13,6 +13,32 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MauiH5Shell.Core.Tests", "tests\MauiH5Shell.Core.Tests\MauiH5Shell.Core.Tests.csproj", "{F80418E4-7134-4660-AA87-6038B9C94A7E}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{C328E71E-4C65-40C2-9BF3-0B35C7B440A1}"
+	ProjectSection(SolutionItems) = preProject
+		docs\integration-guide.md = docs\integration-guide.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "blog", "blog", "{4B88773A-F4D0-4D0D-927C-2696F9C8033F}"
+	ProjectSection(SolutionItems) = preProject
+		docs\blog\00-foreword.md = docs\blog\00-foreword.md
+		docs\blog\01-why-h5-shell.md = docs\blog\01-why-h5-shell.md
+		docs\blog\02-create-maui-project.md = docs\blog\02-create-maui-project.md
+		docs\blog\03-webview-basics.md = docs\blog\03-webview-basics.md
+		docs\blog\04-navigation-and-recovery.md = docs\blog\04-navigation-and-recovery.md
+		docs\blog\05-secure-native-bridge.md = docs\blog\05-secure-native-bridge.md
+		docs\blog\06-device-info.md = docs\blog\06-device-info.md
+		docs\blog\07-barcode-scanning.md = docs\blog\07-barcode-scanning.md
+		docs\blog\08-text-to-speech.md = docs\blog\08-text-to-speech.md
+		docs\blog\09-local-reminders.md = docs\blog\09-local-reminders.md
+		docs\blog\10-escpos-basics.md = docs\blog\10-escpos-basics.md
+		docs\blog\11-network-printing.md = docs\blog\11-network-printing.md
+		docs\blog\12-bluetooth-printing.md = docs\blog\12-bluetooth-printing.md
+		docs\blog\13-web-sdk-and-demo.md = docs\blog\13-web-sdk-and-demo.md
+		docs\blog\14-testing.md = docs\blog\14-testing.md
+		docs\blog\15-release-and-open-source.md = docs\blog\15-release-and-open-source.md
+		docs\blog\16-device-extensions.md = docs\blog\16-device-extensions.md
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -67,5 +93,6 @@ Global
 		{309C25AA-D79B-4549-AB4C-96428C6DAEE7} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{678EEF00-700A-4D29-9656-86232DCB6489} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{F80418E4-7134-4660-AA87-6038B9C94A7E} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{4B88773A-F4D0-4D0D-927C-2696F9C8033F} = {C328E71E-4C65-40C2-9BF3-0B35C7B440A1}
 	EndGlobalSection
 EndGlobal
