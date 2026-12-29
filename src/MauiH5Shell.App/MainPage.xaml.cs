@@ -12,6 +12,7 @@ public partial class MainPage : ContentPage
     private string? pendingUrl;
     private bool invalidSavedHome;
     private bool showingDemo;
+    private bool waitingForHome;
     private CancellationTokenSource? speechCancellation;
     private bool scanning;
     private bool printerOpen;
@@ -63,6 +64,20 @@ public partial class MainPage : ContentPage
             invalidSavedHome = true;
         }
         showingDemo = string.IsNullOrEmpty(homeUrl);
+        if (WebAddress.TryParseWeb(homeUrl, out _))
+        {
+            // Keep the WebView uncovered so the first paint appears immediately.
+            waitingForHome = true;
+            FloatingToolbar.IsVisible = false;
+            StartupSettings.Text = SettingsButton.Text;
+            Dispatcher.DispatchDelayed(TimeSpan.FromSeconds(20), () =>
+            {
+                if (waitingForHome)
+                {
+                    StartupSettings.IsVisible = true;
+                }
+            });
+        }
 #if WINDOWS
         HomeDemoBrowser.IsVisible = false;
         Browser.IsVisible = true;
@@ -167,8 +182,18 @@ public partial class MainPage : ContentPage
     }
 #endif
 
+    private void FinishStartup()
+    {
+        if (!waitingForHome) return;
+        waitingForHome = false;
+        StartupSettings.IsVisible = false;
+        FloatingToolbar.IsVisible = true;
+        CollapseToolbar();
+    }
+
     private void ShowDemo()
     {
+        FinishStartup();
 #if WINDOWS
         InvalidateBridgeRequests();
         bridgeNavigation.Reset();
@@ -189,6 +214,7 @@ public partial class MainPage : ContentPage
 
     private void ShowWebsite()
     {
+        FinishStartup();
 #if WINDOWS
         if (showingDemo)
         {
@@ -534,7 +560,7 @@ public partial class MainPage : ContentPage
 
     private async void OnToolbarSettingsClicked(object? sender, EventArgs e)
     {
-        WakeToolbar();
+        if (!waitingForHome) WakeToolbar();
         var home = Text("设置首页", "Configurar inicio", "Set home");
         var back = Text("返回上一页", "Volver", "Go back");
         var goHome = Text("打开首页", "Abrir inicio", "Open home");
@@ -643,8 +669,14 @@ public partial class MainPage : ContentPage
 
     private void OnNavigating(object? sender, WebNavigatingEventArgs e)
     {
-        if (showingDemo && (!Browser.IsVisible || string.Equals(e.Url, "about:blank", StringComparison.OrdinalIgnoreCase)))
+        if (showingDemo && !Browser.IsVisible)
         {
+            return;
+        }
+        // The initial empty document is not a failed home address.
+        if (string.Equals(e.Url, "about:blank", StringComparison.OrdinalIgnoreCase))
+        {
+            e.Cancel = !showingDemo;
             return;
         }
 #if ANDROID || IOS || MACCATALYST
@@ -653,6 +685,7 @@ public partial class MainPage : ContentPage
         if (!WebAddress.TryParsePage(e.Url, out _))
         {
             e.Cancel = true;
+            FinishStartup();
             ShowStatus(Text("页面地址无效。", "La dirección de la página no es válida.", "Invalid page address."));
             return;
         }
@@ -663,12 +696,17 @@ public partial class MainPage : ContentPage
 
     private void OnNavigated(object? sender, WebNavigatedEventArgs e)
     {
-        if (!string.Equals(pendingUrl, e.Url, StringComparison.Ordinal))
+        if (pendingUrl is null || !string.Equals(pendingUrl, e.Url, StringComparison.Ordinal))
         {
             return;
         }
 
         pendingUrl = null;
+        FinishStartup();
+        if (e.Result == WebNavigationResult.Cancel)
+        {
+            return;
+        }
         if (e.Result != WebNavigationResult.Success)
         {
             ShowStatus(Text("页面加载失败，请刷新或返回首页。", "No se pudo cargar la página. Actualice o vuelva al inicio.", "Page load failed. Refresh or return home."));

@@ -10,6 +10,9 @@
                      AbsoluteLayout.LayoutFlags="All" AbsoluteLayout.LayoutBounds="0,0,1,1" />
             <HybridWebView x:Name="HomeDemoBrowser" HybridRoot="wwwroot" DefaultFile="index.html" IsVisible="False"
                            AbsoluteLayout.LayoutFlags="All" AbsoluteLayout.LayoutBounds="0,0,1,1" />
+            <Button x:Name="StartupSettings" IsVisible="False" Clicked="OnToolbarSettingsClicked"
+                    Margin="12" AbsoluteLayout.LayoutFlags="PositionProportional"
+                    AbsoluteLayout.LayoutBounds="1,1,-1,-1" />
             <Border x:Name="FloatingToolbar" Padding="4" Stroke="#FFFFFF" StrokeThickness="1"
                     StrokeShape="RoundRectangle 14" SizeChanged="OnToolbarSizeChanged"
                     AbsoluteLayout.LayoutFlags="PositionProportional" AbsoluteLayout.LayoutBounds="1,1,-1,-1">
