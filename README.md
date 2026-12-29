@@ -1,6 +1,8 @@
 # DensenDock
 
-**DensenDock** 是面向多业务场景的 MAUI Hybrid Application Shell，提供 H5 页面容器与 Native / JavaScript Bridge，让网页调用扫码、设备信息、朗读、提醒、打印等原生设备能力。支持 Android PDA 的相机及键盘式扫码输入，可作为多个 H5 业务模块的统一入口；具体能力因平台和设备而异。
+**DensenDock 是《从零构建 MAUI 通用 H5 壳》的配套开源项目。** 它让已有的 H5 页面通过 JavaScript 调用扫码、设备信息、朗读、提醒和打印等原生能力。例如，销售页面可以接收 Android PDA 的扫码输入，再通过网络打印机输出小票。具体能力取决于平台和设备。
+
+你可以跟着教程逐章学习，也可以安装免费的 Android APK 体验完整示例。项目的下一步是把应用免费发布到 Google Play 和 App Store，长期目标是提供可嵌入其他 .NET MAUI 应用的 SDK 和可选的企业服务。
 
 [下载最新版 Android APK](https://github.com/densen2014/DensenDock/releases/latest/download/DensenDock.apk) · [全部版本](https://github.com/densen2014/DensenDock/releases) · [博客园专栏《从零构建 MAUI 通用 H5 壳》](https://www.cnblogs.com/densen2014/collections/45894) · [仓库内课程总序](docs/blog/00-foreword.md) · [功能与网页对接指南](docs/integration-guide.md)
 
@@ -13,11 +15,40 @@
 | H5 与设备对接 | [网页 SDK](web/shell-sdk) 和[内置演示](web/demo)已集成。可按平台体验扫码、朗读、提醒及网络和蓝牙打印。 |
 | 综合销售演示 | [第 16 章](docs/blog/16-device-extensions.md)串起扫码录入、商品、标签和小票流程。 |
 | 启动体验 | 已保存的远程首页直接显示。等待满 20 秒才出现设置入口，网页继续加载。导航结束后恢复折叠工具栏。 |
-| 构建与验证 | 支持商店版和课程版。Android 商店版 Debug 构建通过，核心库与网页测试通过。 |
+| 构建与验证 | 支持商店版和课程版。核心库与网页测试通过，首个签名 APK [v1.0.0](https://github.com/densen2014/DensenDock/releases/tag/v1.0.0) 已在 GitHub Releases 发布。 |
 
 **下一步**是验证真机冷启动和慢网恢复，按设备型号测试 PDA 扫码与打印，并完成原生桥来源限制和商店身份配置。目前尚未提交商店审核。
 
 **安全提示**：原生桥当前不限制网页来源。请只加载可信内容并优先使用 HTTPS，避免不可信页面或跨站脚本调用设备能力。
+
+## 发展路线
+
+[跟踪进度与参与讨论 · Issue #17](https://github.com/densen2014/DensenDock/issues/17)
+
+### 1. 开源教程与示例（已发布，持续维护）
+
+保留各章的代码快照，让读者能对照文章复现当时的实现。`main` 提供完整应用、网页 SDK 和综合销售演示。后续会补充扫码与打印的实操步骤，并标明教程与主线的差异。
+
+### 2. 免费应用上架（下一阶段）
+
+优先为原生桥增加可信来源限制和按能力授权，完善隐私说明。用真机验证首页配置、扫码、慢网恢复和打印，公布设备兼容清单。完成这些准备后，计划在 Google Play 和 App Store 免费提供应用，并配套在线演示和网页接入示例。
+
+### 3. 可嵌入的 MAUI SDK 与商业扩展（长期规划）
+
+目标是让开发者在现有 MAUI 项目中引用 NuGet 包，就能嵌入 H5 页面并调用所需的设备能力。先用独立示例应用验证接入和升级流程，再确定包的边界与版本策略。以下包名为暂定方案，尚未发布。
+
+| 拟议组件 | 用途 |
+| --- | --- |
+| `DensenDock.Core` | 共享协议、配置与权限模型 |
+| `DensenDock.Maui` | 可嵌入的 H5 容器和导航控件 |
+| `DensenDock.Bridge` | JavaScript 与原生代码通信、来源校验和授权 |
+| `DensenDock.Scanner` | 相机扫码、键盘式扫码枪和 PDA 适配 |
+| `DensenDock.Printing` | ESC/POS、网络及蓝牙打印 |
+| `DensenDock.Enterprise` | 可选的企业设备管理与集中配置 |
+
+#### 开源与商业服务
+
+基础容器、网页 SDK、通用扫码和打印能力计划继续开源。企业品牌定制、专用工业设备适配、远程管理和长期技术支持是可选的商业方向。现有代码的[开源许可](#许可证)保持不变。
 
 ## 获取代码
 
