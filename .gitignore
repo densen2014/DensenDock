@@ -379,3 +379,9 @@ FodyWeavers.xsd
 /.cer
 .github/.DS_Store
 .DS_Store
+
+# Android release credentials
+*.p12
+*.jks
+*.keystore
+*.dpapi
