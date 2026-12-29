@@ -94,11 +94,11 @@ private async void OnSettingsClicked(object? sender, EventArgs e)
 }
 ```
 
-完整字段、读取保存值和辅助方法位于 [MainPage.xaml.cs](https://github.com/densen2014/DensenDock/tree/course/v2/chapter-16/src/MauiH5Shell.App/MainPage.xaml.cs)；设置按钮与事件在 [MainPage.xaml](https://github.com/densen2014/DensenDock/tree/course/v2/chapter-16/src/MauiH5Shell.App/MainPage.xaml) 中连接。这里展示的是当前工程的方法，不要将它误认为第四篇初始节点的完整页面。
+完整字段、读取保存值和辅助方法位于 [MainPage.xaml.cs](https://github.com/densen2014/DensenDock/blob/main/src/MauiH5Shell.App/MainPage.xaml.cs)；设置按钮与事件在 [MainPage.xaml](https://github.com/densen2014/DensenDock/blob/main/src/MauiH5Shell.App/MainPage.xaml) 中连接。这里展示的是当前工程的方法，不要将它误认为第四篇初始节点的完整页面。
 
 ## 3. 拦截不支持的导航
 
-WebView 的 `Navigating` 事件允许 HTTP、HTTPS 和本地 `file:///` 地址，其他协议会被取消并显示提示。不绕过 TLS 证书验证，也不将其他协议交给外部应用。
+WebView 的 `Navigating` 事件允许 HTTP、HTTPS 和本地 `file:///` 地址，启动时的 `about:blank` 空白页不会触发地址错误提示。其他不支持的协议会被取消并显示提示。不绕过 TLS 证书验证，也不将其他协议交给外部应用。
 
 这只是页面导航的基础限制，**不是完整的网页来源隔离机制**。iframe、重定向及各平台回调行为需要分别验证；下一篇设计原生桥接时不能仅凭本事件判断请求是否可信。
 
@@ -107,8 +107,14 @@ WebView 的 `Navigating` 事件允许 HTTP、HTTPS 和本地 `file:///` 地址�
 ```csharp
 private void OnNavigating(object? sender, WebNavigatingEventArgs e)
 {
-    if (showingDemo && (!Browser.IsVisible || string.Equals(e.Url, "about:blank", StringComparison.OrdinalIgnoreCase)))
+    if (showingDemo && !Browser.IsVisible)
     {
+        return;
+    }
+    // The initial empty document is not a failed home address.
+    if (string.Equals(e.Url, "about:blank", StringComparison.OrdinalIgnoreCase))
+    {
+        e.Cancel = !showingDemo;
         return;
     }
 #if ANDROID || IOS || MACCATALYST
@@ -117,6 +123,7 @@ private void OnNavigating(object? sender, WebNavigatingEventArgs e)
     if (!WebAddress.TryParsePage(e.Url, out _))
     {
         e.Cancel = true;
+        FinishStartup();
         ShowStatus(Text("页面地址无效。", "La dirección de la página no es válida.", "Invalid page address."));
         return;
     }
@@ -128,21 +135,26 @@ private void OnNavigating(object? sender, WebNavigatingEventArgs e)
 
 ## 4. 失败后如何恢复
 
-当当前导航报告失败或超时，页面显示提示；用户可以刷新或在设置中返回首页。通过记录最近的导航 URL，避免不同 URL 的旧结果直接覆盖当前状态；同一 URL 的重叠请求仍需要更精细的跨平台处理。
+当前导航失败或超时时，页面会提示用户刷新或在设置中返回首页。取消导航不会显示失败提示。通过记录最近的导航 URL，避免不同 URL 的旧结果直接覆盖当前状态；同一 URL 的重叠请求仍需要更精细的跨平台处理。
 
-当前页面默认只显示悬浮的“工具”按钮。点击可展开刷新、设置和扫码，闲置五秒后自动收起；其余原生操作仍在设置菜单中。
+冷启动打开已保存的远程首页时，网页直接显示。等待满 20 秒仍未加载完时，页面仅增加设置入口，加载继续。导航结束后，`FinishStartup()` 恢复折叠的悬浮工具栏。点击手柄可展开刷新、设置和扫码。
 
 导航完成时，检查结果是否对应最近一次地址，再更新状态：
 
 ```csharp
 private void OnNavigated(object? sender, WebNavigatedEventArgs e)
 {
-    if (!string.Equals(pendingUrl, e.Url, StringComparison.Ordinal))
+    if (pendingUrl is null || !string.Equals(pendingUrl, e.Url, StringComparison.Ordinal))
     {
         return;
     }
 
     pendingUrl = null;
+    FinishStartup();
+    if (e.Result == WebNavigationResult.Cancel)
+    {
+        return;
+    }
     if (e.Result != WebNavigationResult.Success)
     {
         ShowStatus(Text("页面加载失败，请刷新或返回首页。", "No se pudo cargar la página. Actualice o vuelva al inicio.", "Page load failed. Refresh or return home."));

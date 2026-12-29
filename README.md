@@ -2,24 +2,42 @@
 
 **DensenDock** 是面向多业务场景的 MAUI Hybrid Application Shell，提供 H5 页面容器与 Native / JavaScript Bridge，让网页调用扫码、设备信息、朗读、提醒、打印等原生设备能力。支持 Android PDA 的相机及键盘式扫码输入，可作为多个 H5 业务模块的统一入口；具体能力因平台和设备而异。
 
-请阅读[功能与网页对接指南](docs/integration-guide.md)：包含平台能力、SDK/API 示例、限制、安全与发布前注意事项。
+[博客园专栏《从零构建 MAUI 通用 H5 壳》](https://www.cnblogs.com/densen2014/collections/45894) · [仓库内课程总序](docs/blog/00-foreword.md) · [功能与网页对接指南](docs/integration-guide.md)
 
-**原生桥不限制网页来源**，不可信页面或存在 XSS 的页面可调用原生能力；只加载可信内容并优先使用 HTTPS。商店上架和生产安全尚需进一步验证。
+## 当前进度（2026-12-29）
 
-## 按章节获取代码
+**第 1 至 16 章和发布准备工作已全部合入 `main`。** 想运行完整示例或继续开发，直接使用主线即可。
 
-课程分支为 `course/v2/chapter-01` 至 `course/v2/chapter-16`，按顺序形成一条线性历史。`main` 初始指向第一章；每个分支在上一章基础上增加一个提交。切换前请先保存自己的修改。
+| 模块 | 当前状态 |
+| --- | --- |
+| H5 与设备对接 | [网页 SDK](web/shell-sdk) 和[内置演示](web/demo)已集成。可按平台体验扫码、朗读、提醒及网络和蓝牙打印。 |
+| 综合销售演示 | [第 16 章](docs/blog/16-device-extensions.md)串起扫码录入、商品、标签和小票流程。 |
+| 启动体验 | 已保存的远程首页直接显示。等待满 20 秒才出现设置入口，网页继续加载。导航结束后恢复折叠工具栏。 |
+| 构建与验证 | 支持商店版和课程版。Android 商店版 Debug 构建通过，核心库与网页测试通过。 |
+
+**下一步**是验证真机冷启动和慢网恢复，按设备型号测试 PDA 扫码与打印，并完成原生桥来源限制、签名和商店身份配置。目前尚未提交商店审核。
+
+**安全提示**：原生桥当前不限制网页来源。请只加载可信内容并优先使用 HTTPS，避免不可信页面或跨站脚本调用设备能力。
+
+## 获取代码
+
+已有本地仓库时，先保存自己的修改，再更新主线。
+
+```powershell
+git switch main
+git pull --ff-only origin main
+```
+
+跟着博客逐章学习时，可切换到 `course/v2/chapter-01` 至 `course/v2/chapter-16` 对应的历史版本。例如，查看第 13 章的网页 SDK 和设备桥集成后，再回到主线。
 
 ```powershell
 git fetch origin
+git switch --detach origin/course/v2/chapter-13
+# 查看示例后返回主线
 git switch main
-git merge --ff-only origin/course/v2/chapter-02
 ```
 
-随后依次合并第三章及之后的分支，再按自己的发布计划推送 `main`。`--ff-only` 要求本地 `main` 仍处于上一章节且没有额外提交；如果存在其他提交，先检查历史。样机也可以直接拉取对应章节分支。
-
-每章文章对应当时可运行的代码；第十三章整合网页 SDK 和设备桥，第十六章增加综合销售演示。原工程的完整开发快照保存在 [MauiH5Shell 归档](https://github.com/densen2014/MauiH5Shell/tree/archive/pre-course-20261209)。
-目录中的 `.gitkeep` 仅用于保留空目录，不代表功能已经实现。
+原工程的完整开发快照保存在 [MauiH5Shell 归档](https://github.com/densen2014/MauiH5Shell/tree/archive/pre-course-20261209)。
 
 ## 构建
 

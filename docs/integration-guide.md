@@ -1,6 +1,6 @@
 # DensenDock 功能与网页对接指南
 
-本文对应 `course/v2/release-preparation` 分支；课程章节可能没有这里的全部功能。DensenDock 是 MAUI Hybrid Application Shell，作为 H5 页面容器和多业务模块统一入口，通过 Native / JavaScript Bridge 接入原生设备能力；Android PDA 可使用相机或键盘式扫码输入。项目仍是教学与开发示例，不保证直接满足生产或商店审核要求。
+本文对应 `main` 主线，历史章节分支只包含当时已实现的功能。DensenDock 是 MAUI Hybrid Application Shell，作为 H5 页面容器和多业务模块统一入口，通过 Native / JavaScript Bridge 接入原生设备能力；Android PDA 可使用相机或键盘式扫码输入。项目仍是教学与开发示例，不保证直接满足生产或商店审核要求。
 
 ## 应用版本与构建
 
